@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>25:00 · Focus — FocusPulse</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-mode="work">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">FocusPulse</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="session-pill" id="session-count" title="Completed focus sessions">
+            0 sessions
+          </span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel timer-panel" aria-label="Pomodoro timer">
+          <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+            <button
+              type="button"
+              class="mode-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-mode="work"
+            >
+              Focus
+            </button>
+            <button
+              type="button"
+              class="mode-tab"
+              role="tab"
+              aria-selected="false"
+              data-mode="shortBreak"
+            >
+              Short Break
+            </button>
+            <button
+              type="button"
+              class="mode-tab"
+              role="tab"
+              aria-selected="false"
+              data-mode="longBreak"
+            >
+              Long Break
+            </button>
+          </div>
+
+          <div class="ring-stage">
+            <svg
+              class="progress-ring"
+              viewBox="0 0 260 260"
+              width="260"
+              height="260"
+              aria-hidden="true"
+            >
+              <circle class="ring-track" cx="130" cy="130" r="116" />
+              <circle
+                class="ring-progress"
+                id="ring-progress"
+                cx="130"
+                cy="130"
+                r="116"
+              />
+            </svg>
+
+            <div class="timer-readout">
+              <span class="timer-mode-label" id="timer-mode-label">Focus</span>
+              <time class="timer-display" id="timer-display" aria-live="off">25:00</time>
+              <div class="cycle-dots" id="cycle-dots" aria-label="Pomodoro cycle progress">
+                <span class="cycle-dot" data-index="0"></span>
+                <span class="cycle-dot" data-index="1"></span>
+                <span class="cycle-dot" data-index="2"></span>
+                <span class="cycle-dot" data-index="3"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              type="button"
+              class="btn btn-secondary btn-icon"
+              id="btn-reset"
+              aria-label="Reset timer"
+              title="Reset (R)"
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 10a6.5 6.5 0 1 0 1.9-4.6L3.5 7.25" />
+                <path d="M3.5 3.5v3.75h3.75" />
+              </svg>
+              <span>Reset</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-toggle"
+              aria-label="Start timer"
+              title="Start / Pause (Space)"
+            >
+              <span id="btn-toggle-label">Start</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-icon"
+              id="btn-skip"
+              aria-label="Skip to next session"
+              title="Skip session"
+            >
+              <span>Skip</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4.5l7 5.5-7 5.5V4.5z" />
+                <path d="M14.5 5v10" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="active-task-banner" id="active-task-banner" aria-live="polite">
+            <div class="active-task-header">
+              <span class="active-task-eyebrow">Active task</span>
+              <button
+                type="button"
+                class="active-task-clear"
+                id="btn-clear-active"
+                hidden
+                aria-label="Clear active task"
+              >
+                Clear
+              </button>
+            </div>
+            <div class="active-task-body">
+              <p class="active-task-title is-empty" id="active-task-title">
+                Select a task from the queue to focus on
+              </p>
+              <span class="pomo-badge active-task-pomo" id="active-task-pomo" hidden>0</span>
+            </div>
+          </div>
+
+          <footer class="shortcuts-bar" aria-label="Keyboard shortcuts">
+            <span class="shortcut-hint"><kbd>Space</kbd> Start / Pause</span>
+            <span class="shortcut-hint"><kbd>R</kbd> Reset</span>
+          </footer>
+        </section>
+
+        <section class="panel tasks-panel" aria-label="Task queue">
+          <div class="panel-header">
+            <h1 class="panel-title">Task Queue</h1>
+            <span class="task-counter" id="task-counter">0 tasks</span>
+          </div>
+
+          <form class="task-form" id="task-form" autocomplete="off">
+            <label class="sr-only" for="task-input">Add a task</label>
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="What are you working on?"
+              maxlength="160"
+            />
+            <button type="submit" class="btn btn-add" id="btn-add-task">Add</button>
+          </form>
+
+          <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+
+          <div class="empty-state" id="tasks-empty">
+            <p class="empty-title">No tasks in your queue</p>
+            <p class="empty-subtitle">Add a task above and click it to link your next focus session.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
