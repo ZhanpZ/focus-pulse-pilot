@@ -1,0 +1,10 @@
+{
+  "name": "focus-pulse-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pilot web app built via Intent -> Linear -> Parallel Agents -> CI -> GitHub Pages",
+  "scripts": {
+    "test": "node --test"
+  }
+}
